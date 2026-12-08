@@ -22,7 +22,6 @@ Beyond descriptive visualization, the application enables users to conduct contr
 | Data sparsity | 93.3% |
 | Dimensionality reduction | PCA and t-SNE |
 | Clustering algorithms | 3 |
-| Timed benchmark executions | 240 |
 | Interactive analytical modules | 3 |
 
 ### Key Contributions
