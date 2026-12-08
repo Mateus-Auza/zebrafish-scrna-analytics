@@ -4,38 +4,6 @@
 
 `Python` `scikit-learn` `Scanpy` `SciPy` `Streamlit` `Plotly` `AnnData`
 
-# 0. Dataset availability
-
-This project uses the zebrafish embryonic development
-scRNA-seq dataset from Wagner et al. (2018).
-
-## Dataset characteristics
-
-- 63,530 cells
-- 30,677 genes
-- Seven developmental stages
-- AnnData (.h5ad) format
-
-## Original scientific source
-
-https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE112294
-
-## Download instructions
-
-Due to Moodle's 100 MB submission limit, the original
-dataset is not included in the submitted archive.
-
-1. Download the exact dataset used in this project:
-
-   [INSERT ONEDRIVE LINK]
-
-2. Save the downloaded file as:
-
-   data/WagnerScience2018.h5ad
-
-3. Run the preprocessing pipeline as described in
-   the main README.
-
 ## 1. Project Overview
 
 An interactive visual analytics application for exploring zebrafish embryonic development using high-dimensional single-cell RNA-sequencing (scRNA-seq) data.
@@ -65,6 +33,68 @@ Beyond descriptive visualization, the application enables users to conduct contr
 - Implemented quantitative clustering evaluation using the Adjusted Rand Index (ARI), cluster counts, noise proportions and execution times.
 - Designed a controlled computational benchmark to investigate clustering scalability.
 - Improved computational responsiveness through precomputed embeddings, sparse data structures and adjustable sampling.
+
+
+### Quick Start
+
+Make sure Python and Git are installed before proceeding.
+
+**1. Clone the repository and create a virtual environment**
+
+```bash
+git clone https://github.com/Mateus-Auza/zebrafish-scrna-analytics.git
+cd zebrafish-scrna-analytics
+python -m venv .venv
+```
+
+**2. Activate the virtual environment**
+
+Windows (PowerShell):
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Linux/macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+**3. Install dependencies**
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+**4. Execute the analytical pipeline**
+
+```bash
+python data_exploration.py
+python dimensionality_reduction.py
+python clustering.py
+```
+
+The dataset (259 MB) is automatically downloaded from GitHub
+Releases during the first execution of `data_exploration.py`
+and stored in the `data/` directory.
+
+No manual dataset setup is required. Subsequent executions
+reuse the local dataset.
+
+**5. Launch the interactive dashboard**
+
+```bash
+python -m streamlit run dashboard.py
+```
+
+Open the application at [http://localhost:8501](http://localhost:8501).
+
+For detailed installation instructions, manual dataset download
+and optional computational benchmarking, see
+[Installation and Usage](#8-installation-and-usage).
+
+
 
 ---
 
@@ -111,9 +141,9 @@ Stable cell identifiers establish correspondence between representations, allowi
 
 **Example:** Select a visually distinct group in t-SNE, identify the corresponding cells in PCA and examine their developmental-stage and tissue distributions.
 
-![Linked PCA and t-SNE selection.](screenshots/linked_cells.png){width=100%}
+![Linked PCA and t-SNE selection.](screenshots/linked_cells.png)
 
-![Characterization of selected cells.](screenshots/linked_cells_summary.png){width=100%}
+![Characterization of selected cells.](screenshots/linked_cells_summary.png)
 
 ### 2.3. Interactive Clustering Analysis
 
@@ -155,7 +185,7 @@ For example:
 
 Side-by-side visualizations and quantitative evaluation tables allow users to compare partition structures, agreement with biological annotations and computational efficiency.
 
-![Between-method comparison.](between_comparison.png){width=100%}
+![Between-method comparison.](screenshots/between_comparison.png)
 
 
 #### Within-Method Comparison
@@ -166,7 +196,7 @@ For example, compare K-Means with K = 5 and K = 15 while maintaining identical o
 
 The Adjusted Rand Index between configurations A and B provides an additional measure of partition agreement independently of the biological annotations.
 
-![Within-method comparison.](within_comparison.png){width=100%}
+![Within-method comparison.](screenshots/within_comparison.png)
 
 #### Clustering Evaluation
 
@@ -316,23 +346,6 @@ The benchmark reports median execution times and interquartile variability. Meas
 
 Results are specific to the selected configurations, dataset and computational environment and should not be interpreted as universal algorithm rankings.
 
-### 5.3. Computational Optimization
-
-Several strategies support interactive exploration of large, high-dimensional datasets.
-
-| Challenge | Implemented strategy |
-|---|---|
-| Large expression matrix | Sparse representations and backed AnnData loading |
-| High feature dimensionality | Highly variable gene selection and PCA |
-| Expensive dimensionality reduction | Precomputed embeddings |
-| Large scatter plots | WebGL rendering and adjustable display sampling |
-| Expensive clustering | Stage-stratified subsampling |
-| Repeated computations | Cached data and clustering results |
-| Unnecessary recomputation | Explicit execution controls |
-| Hierarchical clustering memory requirements | Maximum subset size of 5,000 cells |
-
-Visualization sample size and clustering subset size are controlled independently, allowing users to balance analytical detail and computational responsiveness.
-
 ---
 
 ## 6. Technology Stack
@@ -354,7 +367,7 @@ Visualization sample size and clustering subset size are controlled independentl
 ## 7. Repository Structure
 
 ```text
-zebrafish_dashboard/
+zebrafish-scrna-analytics/
 │
 ├── data/
 │   └── WagnerScience2018.h5ad
@@ -419,6 +432,19 @@ Activate the environment.
 source .venv/bin/activate
 ```
 
+> **Windows troubleshooting:** If PowerShell blocks the
+> activation script due to its execution policy, run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+Then retry:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
 Install dependencies:
 
 ```bash
@@ -427,13 +453,32 @@ python -m pip install -r requirements.txt
 
 ### 8.2. Dataset Setup
 
-Obtain `WagnerScience2018.h5ad` from the course-provided dataset source and place it in:
 
-```text
-data/WagnerScience2018.h5ad
+#### Original scientific source
+
+- [Original publication — Wagner et al. (2018)](https://doi.org/10.1126/science.aar4362)
+- [NCBI GEO — GSE112294](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE112294)
+
+#### Dataset download
+
+From the project root directory, execute:
+
+```bash
+python data_exploration.py
 ```
 
-The original dataset is not distributed with the project.
+The script automatically:
+
+1. Creates the `data/` directory if it does not exist.
+2. Checks whether `WagnerScience2018.h5ad` is available locally.
+3. Downloads the dataset from GitHub Releases if it is missing.
+4. Saves the dataset in `data/WagnerScience2018.h5ad`.
+5. Loads the dataset and continues the analytical pipeline.
+
+No manual download or file manipulation is required.
+
+An internet connection is required for the initial download.
+Subsequent executions reuse the local dataset.
 
 ### 8.3. Reproduce the Analytical Pipeline
 

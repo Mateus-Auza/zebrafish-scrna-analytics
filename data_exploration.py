@@ -1,15 +1,15 @@
-
-
 # ------------------------------------------------------------
 # Packages
 # ------------------------------------------------------------
 from pathlib import Path
+from urllib.request import urlretrieve
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import scanpy as sc
 from scipy import sparse
+
 
 # ------------------------------------------------------------
 # Data importation
@@ -20,18 +20,28 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "data" / "WagnerScience2018.h5ad"
 OUTPUT_DIR = BASE_DIR / "outputs"
 
-DATA_URL = "INSERT_YOUR_ONEDRIVE_LINK_HERE"
+DATA_URL = (
+    "https://github.com/Mateus-Auza/zebrafish-scrna-analytics/"
+    "releases/download/data-v1.0/WagnerScience2018.h5ad"
+)
 
+# Create directories if they do not exist
+DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
+# Download the dataset if it is missing
 if not DATA_PATH.is_file():
-    raise FileNotFoundError(
-        "\nThe original dataset is not included in the submission "
-        "due to Moodle's file size restrictions.\n\n"
-        f"Download the dataset from:\n{DATA_URL}\n\n"
-        f"Save the file at:\n{DATA_PATH}\n\n"
-        "Then rerun this script."
-    )
+    print("Downloading dataset...")
+
+    temp_path = DATA_PATH.with_suffix(".tmp")
+    urlretrieve(DATA_URL, temp_path)
+    temp_path.replace(DATA_PATH)
+
+    print("Download completed.")
+
+# Load the dataset
+adata = sc.read_h5ad(DATA_PATH)
+print(adata)
 
 adata = sc.read_h5ad(DATA_PATH)
 print(adata)
