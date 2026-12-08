@@ -1,0 +1,19 @@
+# Large datasets
+*.h5ad
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Temporary files
+*.tmp
+
+# IDE settings
+.vscode/
+
+# Quarto generated files
+.quarto/
+*.aux
+*.log

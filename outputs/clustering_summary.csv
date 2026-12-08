@@ -1,0 +1,4 @@
+method,n_clusters,ARI,noise_proportion,n_evaluated,n_assigned
+K-Means,10,0.17961114712047374,0.0,4000,4000
+Hierarchical,10,0.015181221640643122,0.0,4000,4000
+DBSCAN,6,0.01184736655630501,0.04325,4000,3827

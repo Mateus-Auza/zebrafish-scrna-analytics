@@ -1,0 +1,24 @@
+# ============================================================
+# Interactive Single-Cell RNA-seq Analytics Dashboard
+# LDACS2210 — Information Visualization
+# UCLouvain | 2026–2027
+# ============================================================
+
+# Numerical computing and data manipulation
+numpy
+pandas
+scipy
+
+# Single-cell data analysis
+scanpy
+anndata
+
+# Machine learning and statistical evaluation
+scikit-learn
+
+# Static visualization and benchmarking
+matplotlib
+
+# Interactive visualization and application development
+plotly
+streamlit
