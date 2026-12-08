@@ -488,10 +488,16 @@ Execute the following commands sequentially:
 python data_exploration.py
 python dimensionality_reduction.py
 python clustering.py
+```
+
+**Optional — Reproduce the computational benchmarks:**
+
+```bash
 python benchmark_clustering.py
 ```
 
-The benchmarking step is optional for launching the application but is required to reproduce the runtime scalability results.
+The benchmarking step is not required to launch the dashboard
+but reproduces the runtime scalability results presented in Section 5.
 
 ### 8.4. Launch the Dashboard
 

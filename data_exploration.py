@@ -30,14 +30,27 @@ DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Download the dataset if it is missing
-if not DATA_PATH.is_file():
+from pathlib import Path
+from urllib.request import urlretrieve
+
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
+DATA_PATH = DATA_DIR / "WagnerScience2018.h5ad"
+
+DATA_URL = (
+    "https://github.com/Mateus-Auza/"
+    "zebrafish-scrna-analytics/releases/download/"
+    "data-v1.0/WagnerScience2018.h5ad"
+)
+
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+if not DATA_PATH.exists():
     print("Downloading dataset...")
-
-    temp_path = DATA_PATH.with_suffix(".tmp")
-    urlretrieve(DATA_URL, temp_path)
-    temp_path.replace(DATA_PATH)
-
+    urlretrieve(DATA_URL, DATA_PATH)
     print("Download completed.")
+else:
+    print("Using existing local dataset.")
 
 # Load the dataset
 adata = sc.read_h5ad(DATA_PATH)
