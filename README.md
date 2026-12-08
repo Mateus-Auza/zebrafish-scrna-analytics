@@ -359,7 +359,6 @@ Results are specific to the selected configurations, dataset and computational e
 | Interactive visualization | Plotly |
 | Application development | Streamlit |
 | Static visualization | Matplotlib |
-| Performance benchmarking | `time.perf_counter()` |
 
 ---
 
@@ -553,5 +552,3 @@ Additional methodological details, visualization design choices and experimental
 **Institution:** UCLouvain — Université catholique de Louvain  
 **Course:** LDACS2210 — Information Visualization  
 **Academic year:** 2026–2027
-
-This project demonstrates the integration of statistical learning, high-dimensional data analysis, computational experimentation and interactive software development into a reproducible data science application.
